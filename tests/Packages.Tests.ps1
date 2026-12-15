@@ -121,10 +121,12 @@ Describe 'WinGet package installation' {
         Should -Invoke Test-CppBuildTools -Times 2
     }
 
-    It 'installs mise, fzf, and GlazeWM by default while keeping Build Tools optional and avoiding Make' {
+    It 'includes Notepad4, mise, fzf, and GlazeWM by default while keeping Build Tools optional and avoiding Make' {
         $packages = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\config\packages.json') -Raw |
             ConvertFrom-Json -AsHashtable
-        @($packages | Where-Object { -not $_.optional }).Count | Should -Be 11
+        @($packages | Where-Object { -not $_.optional }).Count | Should -Be 12
+        ($packages | Where-Object { $_.id -eq 'zufuliu.notepad4' -and -not $_.optional }).command |
+            Should -Be 'notepad4'
         ($packages | Where-Object { $_.id -eq 'jdx.mise' -and -not $_.optional }).command |
             Should -Be 'mise'
         ($packages | Where-Object { $_.id -eq 'junegunn.fzf' -and -not $_.optional }).command |

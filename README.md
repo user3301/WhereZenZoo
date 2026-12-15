@@ -67,6 +67,7 @@ Edit the small list in `config\packages.json` to change what is installed:
 | --- | --- |
 | Git | `Git.Git` |
 | Neovim | `Neovim.Neovim` |
+| Notepad4 | `zufuliu.notepad4` |
 | fd | `sharkdp.fd` |
 | fzf | `junegunn.fzf` |
 | ripgrep | `BurntSushi.ripgrep.MSVC` |
